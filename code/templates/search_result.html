@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block body %}
+  <h2 style="color:rgb(108, 105, 105);"><center>Search Results for '{{ query }}'</center></h2>
+  <div class="container p-5 my-5 border">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Add to cart</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for product in products %}
+          <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.price }}</td>
+            <td>
+              <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="POST">
+                <button type="submit" class="btn btn-danger btn-sm">Add to cart</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

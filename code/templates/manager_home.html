@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+
+{% block body %}
+<div class="container mt-5">
+  <h2 class="mb-4">Manager Home</h2>
+  <p>Welcome, Manager! What would you like to do?</p>
+  <ul>
+    <li><a href="{{ url_for('add_product') }}">Add Product</a></li>
+    <li><a href="{{ url_for('create_category') }}">Create Category</a></li>
+    <li><a href="{{ url_for('index') }}">Logout</a></li>
+  </ul>
+
+  <hr>
+
+  <h3>All Products</h3>
+
+  {% for category in categories %}
+  <h4>{{ category.name }}</h4>
+  <div class="btn-group">
+    <a href="{{ category.edit_url }}" class="btn btn-primary">Edit Category</a>
+    <a href="{{ category.remove_url }}" class="btn btn-danger">Remove Category</a>
+  </div>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Price Per Unit</th>
+        <th>Manufacture Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for product in category.products %}
+      <tr>
+        <td>{{ product.name }}</td>
+        <td>{{ product.price }}</td>
+        <td>{{ product.manufacture_date }}</td>
+        <td>
+          <div class="btn-group">
+            <form action="{{ url_for('delete_product', product_id=product.id) }}" method="POST">
+              <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
+            <a href="{{ url_for('edit_product', product_id=product.id) }}" class="btn btn-primary">Edit</a>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endfor %}
+</div>
+{% endblock %}

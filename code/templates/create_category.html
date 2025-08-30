@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+
+{% block body %}
+<div class="container mt-5">
+  <h2 class="mb-4">Create New Category</h2>
+  <form action="{{ url_for('create_category') }}" method="POST">
+    <div class="mb-3">
+      <label for="category_name" class="form-label">Category Name</label>
+      <input type="text" class="form-control" id="category_name" name="category_name" placeholder="Enter category name"
+        required>
+    </div>
+    <button type="submit" class="btn btn-primary">Create Category</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+
+{% block body %}
+<div class="container mt-5">
+  <h2>Remove Category</h2>
+  <p>Are you sure you want to remove the category "{{ category.name }}"?</p>
+  <form method="POST">
+    <button type="submit" class="btn btn-danger">Yes, Remove</button>
+    <a href="{{ url_for('manager_home') }}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

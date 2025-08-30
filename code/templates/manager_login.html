@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="container mt-4">
+    <h2 align="center">Manager Login</h2>
+    {% if error %}
+    <div class="alert alert-danger">
+        {{ error }}
+    </div>
+    {% endif %}
+    <form action="{{ url_for('manager_login') }}" method="POST">
+        <div class="mb-4">
+            <label for="m_name" class="form-label">Username</label>
+            <input type="text" class="form-control" id="m_name" name="m_name" placeholder="Enter Username" required>
+        </div>
+        <div class="mb-4">
+            <label for="m_pass" class="form-label">Password</label>
+            <input type="password" class="form-control" id="m_pass" name="m_pass" placeholder="Enter password" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+
+</div>
+
+{% endblock %}
